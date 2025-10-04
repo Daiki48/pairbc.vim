@@ -129,10 +129,9 @@ function! pairbc#InputBS() abort
   let l:cursorIsInsideSpace2 = (l:prevTwoChar == "[ " && l:nextTwoChar == " ]" )
   let l:cursorIsInsideSpace3 = (l:prevTwoChar == "( " && l:nextTwoChar == " )" )
   let l:cursorIsInsideSpace = (l:cursorIsInsideSpace1 || l:cursorIsInsideSpace2 || l:cursorIsInsideSpace3)
-  let l:existQuotation = (l:prevChar == "'" && l:nextChar == "'")
-  let l:existsDoubleQuotation = (l:prevChar == "\"" && l:nextChar == "\"")
+  let l:existQuotation = (l:prevChar == "'" && l:nextChar == "'") || (l:prevChar == "\"" && l:nextChar == "\"") || (l:prevChar == "\`" && l:nextChar == "\`")
 
-  if l:cursorIsInsideParentheses || l:cursorIsInsideSpace || l:existQuotation || l:existsDoubleQuotation
+  if l:cursorIsInsideParentheses || l:cursorIsInsideSpace || l:existQuotation
     return "\<BS>\<RIGHT>\<BS>"
   else
     return "\<BS>"
