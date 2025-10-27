@@ -48,8 +48,9 @@ function! pairbc#InputParentheses(parenthesis) abort
   let l:nextCharIsEmpty = (l:nextChar == "")
   let l:nextCharIsCloseParenthesis = (l:nextChar == "}" || l:nextChar == "]" || l:nextChar == ")")
   let l:nextCharIsSpace = (l:nextChar == " ")
+  let l:nextCharIsQuotation = (l:nextChar == "\"") || (l:nextChar == "'") || (l:nextChar == "`")
 
-  if l:nextCharIsEmpty || l:nextCharIsCloseParenthesis || l:nextCharIsSpace 
+  if l:nextCharIsEmpty || l:nextCharIsCloseParenthesis || l:nextCharIsSpace || l:nextCharIsQuotation
     return a:parenthesis.l:parentheses[a:parenthesis]."\<LEFT>"
   else
     return a:parenthesis
